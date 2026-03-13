@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dearest Nama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background: #fff5f7; color: #5d4037; font-family: 'Quicksand', sans-serif; text-align: center; scroll-behavior: smooth; }
+        .section { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; border-bottom: 1px dashed #f8bbd0; position: relative; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #d81b60; margin-bottom: 10px; }
+        h2 { color: #ad1457; font-size: 1.8rem; }
+        p { font-size: 1.2rem; max-width: 80%; line-height: 1.5; }
+        .fruit { font-size: 6rem; margin: 20px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .btn { background: #d81b60; color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-size: 1.3rem; box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3); transition: 0.3s; z-index: 10; }
+        .btn:hover { background: #ad1457; transform: translateY(-2px); }
+        #story { display: none; }
+        .photo-frame { width: 320px; border: 10px solid white; border-radius: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); overflow: hidden; transform: rotate(-2deg); margin-top: 20px; }
+        .photo-frame img { width: 100%; display: block; }
+        #player { display: none; } /* Keeps the YouTube video hidden */
+    </style>
+</head>
+<body>
+
+    <div id="player"></div>
+
+    <div class="section" id="intro">
+        <h1>Hi Nama...</h1>
+        <p>I used to check my phone every single week.<br>Do you remember what I was looking for?</p>
+        <button class="btn" onclick="startStory()">Click to Remember</button>
+    </div>
+
+    <div id="story">
+        <div class="section"><div class="fruit">🌱</div><h2>Week 4: Poppy Seed</h2><p>Just a tiny spark of life, but my heart already knew.</p></div>
+        <div class="section"><div class="fruit">🍓</div><h2>Week 8: Raspberry</h2><p>Small and sweet. Our journey was just beginning.</p></div>
+        <div class="section"><div class="fruit">🍋</div><h2>Week 12: Lime</h2><p>You were glowing, and they were growing!</p></div>
+        <div class="section"><div class="fruit">🥑</div><h2>Week 16: Avocado</h2><p>The week we started dreaming of their names.</p></div>
+        <div class="section"><div class="fruit">🍌</div><h2>Week 20: Banana</h2><p>Halfway there! I'll never forget the first time I felt them move.</p></div>
+        <div class="section"><div class="fruit">🌽</div><h2>Week 24: Corn</h2><p>Stretching out! Our house was getting ready for two.</p></div>
+        <div class="section"><div class="fruit">🍆</div><h2>Week 28: Eggplant</h2><p>They were getting so big. You were so strong, Nama.</p></div>
+        <div class="section"><div class="fruit">🎃</div><h2>Week 32: Squash</h2><p>The anticipation was almost too much to handle.</p></div>
+        <div class="section"><div class="fruit">🍉</div><h2>Week 36: Watermelon</h2><p>The final wait. Our stars were ready to shine.</p></div>
+
+        <div class="section" style="background: #fff;">
+            <h1>Our Little Miracles</h1>
+            <div class="photo-frame">
+                <img src="twins.jpg" alt="Our beautiful daughters">
+            </div>
+            <h2 style="margin-top:25px;">The twins are finally here.</h2>
+            <p>Better than any fruit, better than any dream.<br>I love you and our girls forever, Nama.</p>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'O4lYfKWN13U', // PASTE ONLY THE ID HERE (e.g., dQw4w9WgXcQ)
+                playerVars: { 'autoplay': 0, 'controls': 0 },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+
+        function onPlayerReady(event) {
+            // Ready to play when button is clicked
+        }
+        
+        function startStory() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('story').style.display = 'block';
+            if (player && player.playVideo) {
+                player.playVideo();
+            }
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
